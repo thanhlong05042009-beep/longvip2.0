@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Của Long - Nơi Tạo Ra Tiếng Cười</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff5f5 0%, #e8f0fe 100%);
+            --primary-color: #ff6b81;
+            --secondary-color: #4a90e2;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Hiệu ứng bong bóng bay phía sau nền */
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background-color: rgba(255, 107, 129, 0.1);
+            border-radius: 50%;
+            animation: flyUp 8s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes flyUp {
+            0% { bottom: -100px; transform: translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { bottom: 105vh; transform: translateX(50px); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            z-index: 2;
+            border: 2px solid rgba(255,255,255,0.6);
+            transition: all 0.4s ease;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 26px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .sticker {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .question {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        button {
+            background: white;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        button:hover {
+            border-color: var(--secondary-color);
+            background: #f0f7ff;
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .meme-reply {
+            font-size: 24px;
+            font-weight: 800;
+            color: #e17055;
+            margin-top: 20px;
+            line-height: 1.6;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .next-btn {
+            background: var(--primary-color);
+            color: white;
+            margin-top: 25px;
+            border: none;
+            width: 100%;
+        }
+        .next-btn:hover {
+            background: #ff4757;
+            color: white;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Các bong bóng nền -->
+    <div class="bubble" style="width:40px; height:40px; left:10%; animation-duration:7s;"></div>
+    <div class="bubble" style="width:80px; height:80px; left:25%; animation-duration:10s; animation-delay:2s;"></div>
+    <div class="bubble" style="width:50px; height:50px; left:70%; animation-duration:6s; animation-delay:1s;"></div>
+    <div class="bubble" style="width:90px; height:90px; left:85%; animation-duration:11s; animation-delay:3s;"></div>
+
+    <div class="container" id="game-box">
+        <!-- JS tự đổ nội dung vào đây -->
+    </div>
+
+    <script>
+        // Data game với 10 câu hỏi, câu trả lời và sticker cute
+        const scriptGame = [
+            {
+                sticker: "🌤️",
+                question: "Ngày hôm nay của bạn như thế nào?",
+                answers: ["Hôm nay tớ vui lắm!", "Hôm nay tồi tệ kinh khủng...", "Cũng bình thường hà."],
+                meme: "Kệ bạn chứ! Ngày hôm nay của Long rất tuyệt vời! 😎✨"
+            },
+            {
+                sticker: "🍲",
+                question: "Thế bạn đã ăn cơm nước gì chưa đấy?",
+                answers: ["Tớ ăn no nê rồi!", "Chưa, đang đói mốc mồm...", "Lười ăn nên bỏ bữa rồi."],
+                meme: "Ủa rồi ăn hay chưa thì liên quan gì tới Long? Long vừa ăn tôm hùm xong nè! 🦞🤪"
+            },
+            {
+                sticker: "💸",
+                question: "Dạo này tình hình tài chính của bạn ổn không?",
+                answers: ["Đang giàu ú sụ luôn!", "Hết tiền ăn mì gói rồi...", "Đủ sống qua ngày bồ ơi."],
+                meme: "Kệ bạn chứ! Ví của Long dạo này dày lắm, đếm tiền mỏi cả tay đây này! 🤑💎"
+            },
+            {
+                sticker: "🐈",
+                question: "Bạn có thích nuôi thú cưng không nè?",
+                answers: ["Thích chứ, mê mèo lắm!", "Thích nuôi cún hơn.", "Không thích phiền phức."],
+                meme: "Bạn thích nuôi gì mặc bạn! Long chỉ thích được mọi người nuôi thôi! 💅🔥"
+            },
+            {
+                sticker: "💤",
+                question: "Tối qua bạn có được ngủ ngon giấc không?",
+                answers: ["Ngủ thẳng cẳng tới sáng.", "Bị mất ngủ, mệt mỏi quá.", "Nằm lướt TikTok tới 3h sáng."],
+                meme: "Kệ bạn thức hay ngủ! Long đặt lưng xuống là ngủ như hoàng tử, da dẻ đẹp tuyệt vời! 👑✨"
+            },
+            {
+                sticker: "🏫",
+                question: "Hôm nay đi học / đi làm có gì vui không?",
+                answers: ["Vui lắm, được khen suốt.", "Áp lực muốn bùng nổ...", "Chán nản, chỉ muốn về nhà."],
+                meme: "Kệ bạn áp lực hay chán! Long ngồi không lướt web cũng thấy cuộc đời vui vẻ! 🏄‍♂️☀️"
+            },
+            {
+                sticker: "🌦️",
+                question: "Chỗ của bạn thời tiết hôm nay thế nào?",
+                answers: ["Nắng đẹp rực rỡ luôn.", "Mưa gió âm u buồn lắm.", "Nóng như cái lò thiêu."],
+                meme: "Thời tiết sao kệ bạn! Ở chỗ của Long lúc nào cũng là mùa xuân ngập tràn tiếng cười! 🌸 Linh hoạt lên!"
+            },
+            {
+                sticker: "📱",
+                question: "Bạn có hay thả tim ảnh của Long trên mạng không?",
+                answers: ["Có nha, thả tim đều đều.", "Hơi lười, lâu lâu mới tim.", "Chưa bao giờ luôn."],
+                meme: "Kệ bạn tim hay không! Long đăng cái gì lên cũng tự thấy mình quá là đẹp trai rồi! 💖😎"
+            },
+            {
+                sticker: "🎮",
+                question: "Bạn có thích chơi game giải trí giống vậy không?",
+                answers: ["Mê lắm, làm thêm đi Long!", "Hơi vô tri nhưng cuốn.", "Nhạt nhẽo quá nha."],
+                meme: "Bạn chê hay khen kệ bạn chứ! Web này Long làm ra để Long tự cười mà! :pppppp 😝"
+            },
+            {
+                sticker: "❤️",
+                question: "Câu hỏi cuối: Bạn thấy Long có đáng yêu không?",
+                answers: ["Đáng yêu số 1 luôn!", "Cũng bình thường thôi.", "Quá là đáng ghét!"],
+                meme: "Dù bạn chọn gì thì câu trả lời của Long vẫn là: Long luôn tuyệt vời nhất thế gian! Cảm ơn đã ghé thăm trang web của Long nhé! 🎉 Thân ái và kệ bạn! Bye!"
+            }
+        ];
+
+        let currentStep = 0;
+        const gameBox = document.getElementById('game-box');
+
+        function showWelcome() {
+            gameBox.innerHTML = `
+                <div class="sticker">🥳</div>
+                <h1>CHÀO MỪNG BẠN ĐÃ ĐẾN TRANG WEB OF LONG, NƠI TẠO RA TIẾNG CƯỜI :pppppp</h1>
+                <button class="next-btn" style="margin-top:10px;" onclick="startGame()">BẤM VÀO ĐỂ BẮT ĐẦU VUI VẺ 🎉</button>
+            `;
+        }
+
+        function startGame() {
+            showQuestion(currentStep);
+        }
+
+        function showQuestion(step) {
+            const data = scriptGame[step];
+            let answersHTML = '';
+            
+            data.answers.forEach((ans) => {
+                answersHTML += `<button onclick="showMeme('${data.meme}')">${ans}</button>`;
+            });
+
+            gameBox.innerHTML = `
+                <div class="sticker">${data.sticker}</div>
+                <div class="question">Câu hỏi ${step + 1}/10:<br>${data.question}</div>
+                <div class="btn-group">
+                    ${answersHTML}
+                </div>
+            `;
+        }
+
+        function showMeme(memeText) {
+            let nextButtonHTML = '';
+            
+            if (currentStep < scriptGame.length - 1) {
+                nextButtonHTML = `<button class="next-btn" onclick="nextQuestion()">Câu tiếp theo thôi kệ bạn ➡️</button>`;
+            } else {
+                nextButtonHTML = `<button class="next-btn" style="background:#747d8c" onclick="resetGame()">Chơi lại để Long troll tiếp 🔄</button>`;
+            }
+
+            gameBox.innerHTML = `
+                <div class="sticker">🤪</div>
+                <div class="meme-reply">${memeText}</div>
+                ${nextButtonHTML}
+            `;
+        }
+
+        function nextQuestion() {
+            currentStep++;
+            showQuestion(currentStep);
+        }
+
+        function resetGame() {
+            currentStep = 0;
+            showWelcome();
+        }
+
+        // Chạy màn hình mở đầu
+        showWelcome();
+    </script>
+</body>
+</html>
